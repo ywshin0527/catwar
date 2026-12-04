@@ -309,7 +309,11 @@ function base(x,c){const g=ctx,y=G,tt=performance.now()/1000;
  g.fillStyle=LGr(g,x,0,x+20,0,[SH(c,.1),SH(c,-.35)]);g.beginPath();g.moveTo(x+1,y-84);for(let k=0;k<=10;k++)g.lineTo(x+1+k*1.9,y-84+Math.sin(tt*4-k*.6)*1.6*k/10);for(let k=10;k>=0;k--)g.lineTo(x+1+k*1.9,y-74+Math.sin(tt*4-k*.6)*1.6*k/10);g.fill()}
 const mul=lv=>1+.2*(lv-1)+(lv>=10?.5:0);
 let tab='map',gmsg='';
-function home(){P.up=P.up||{};UPS.forEach(u=>{P.up[u[0]]=P.up[u[0]]||0});
+// 이벤트: 2026-12-06(일) 24시(한국 시간)까지 접속한 모든 사람에게 저격냥 1회 지급
+const GIFT={k:'g_snipe2612',end:Date.parse('2026-12-07T00:00:00+09:00'),e:'🔫'};
+function gift(){if(!ID||!P||Date.now()>=GIFT.end)return;P.gf=P.gf||{};if(P.gf[GIFT.k])return;const i=CATS.findIndex(c=>c.e==GIFT.e);if(i<0)return;P.gf[GIFT.k]=1;
+ const had=P.cats[i]>0;P.cats[i]=had?Math.min(10,P.cats[i]+1):1;save();setTimeout(()=>toast(had?'🎁 이벤트 선물! 저격냥 레벨 +1':'🎁 이벤트 선물! 저격냥을 받았어요'),300)}
+function home(){P.up=P.up||{};UPS.forEach(u=>{P.up[u[0]]=P.up[u[0]]||0});gift();
  $('gold').textContent=P.gold;$('en').textContent=enTxt();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
  let h='';
