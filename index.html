@@ -145,7 +145,8 @@ const STG=[
  {n:'그리스',e:'🇬🇷',hp:36000,foes:[3,4],rw:2600,sky:'#9ad8f2',gr:'#d8d0b0'},
  {n:'인도네시아',e:'🇮🇩',hp:38000,foes:[3,4],rw:2800,sky:'#a8f0d8',gr:'#4f9f58'},
  {n:'노르웨이',e:'🇳🇴',hp:42000,foes:[4],rw:3000,sky:'#c0d8f0',gr:'#e8eef2'},
- {n:'공룡 화산섬',e:'🌋',hp:50000,foes:[3,4,5],rw:5000,sky:'#4a2148',gr:'#5a4038',bs:1,x:1}];
+ {n:'공룡 화산섬',e:'🌋',hp:50000,foes:[3,4,5],rw:5000,sky:'#4a2148',gr:'#5a4038',bs:1,x:1},
+ {n:'어둠의 성',e:'🏰',hp:150000,foes:[3,4,5],rw:12000,sky:'#14081c',gr:'#2e2434',bs:2,x:1}];
 const STORY=[
 ['평화롭던 고양이 왕국에 어느 날, 개 군단이 쳐들어왔다.','왕국의 용사 고양이들이 일어섰다. 모험의 시작은 한국!'],
 ['한국을 지켰다. 하지만 적의 우두머리는 바다 건너에 있다.','벚꽃이 흩날리는 일본으로!'],
@@ -404,8 +405,8 @@ function barUI(){const bar=$('bar');bar.innerHTML='';
 function spawn(k){const c=S.dk[k];if(S.over||S.money<c.c||S.cd[k]>0)return;S.money-=c.c;S.cd[k]=c.cd*(1-.04*(P.up.c||0));
  const m=mul(c.lv);S.cats.push({...c,hp:c.hp*m*(1+.06*(P.up.b||0)),mhp:c.hp*m*(1+.06*(P.up.b||0)),atk:c.atk*m*(1+.06*(P.up.a||0)),spd:c.spd*(1+.04*(P.up.s||0)),evo:c.lv>=10,x:S.my.x-10,t:0,k:0,team:0})}
 function foe(){const n=S.wave++,p=st.foes;let k=p[Math.min(p.length-1,Math.floor(Math.random()*Math.random()*(1+n/4)))];
- if(st.bs&&n==6&&!S.mbX){S.mbX=1;k=FOES.findIndex(q=>q.mb);S.ban={t:3,s:'⚠ 메인 보스 등장! 킹 보라돈'}}else if(st.bs&&S.mbX==1&&!S.foes.some(q=>q.mb&&q.hp>0)&&!S.fbX&&n>=10){S.fbX=1;k=FOES.findIndex(q=>q.fb);S.ban={t:3.5,s:'⚠ 최종보스 등장! 개 군단 황제'}}else if(n%10==9)k=p[p.length-1];else if(FOES[k].r>=30&&S.foes.some(f=>f.r>=30))k=p[0];const f=FOES[k],m=f.big?1:1+Math.min(S.i,10)*.14;
- S.foes.push({...f,hp:f.hp*m,mhp:f.hp*m,atk:f.atk*(f.big?1:1+Math.min(S.i,10)*.1),x:S.en.x+10+(f.big?110:0),t:0,k:0,team:1});S.spawnT=Math.max(2.3,6-n*.09)}
+ if(st.bs&&n==6&&!S.mbX){S.mbX=1;k=FOES.findIndex(q=>q.mb);S.ban={t:3,s:st.bs==2?'⚠ 메인 보스 등장! 어둠의 킹 보라돈':'⚠ 메인 보스 등장! 킹 보라돈'}}else if(st.bs&&S.mbX==1&&!S.foes.some(q=>q.mb&&q.hp>0)&&!S.fbX&&n>=10){S.fbX=1;k=FOES.findIndex(q=>q.fb);S.ban={t:3.5,s:st.bs==2?'⚠ 최종보스 등장! 어둠의 개 황제':'⚠ 최종보스 등장! 개 군단 황제'}}else if(n%10==9)k=p[p.length-1];else if(FOES[k].r>=30&&S.foes.some(f=>f.r>=30))k=p[0];const f=FOES[k],m=f.big?1:1+Math.min(S.i,10)*.14;
+ const AB=st.bs&&!f.big?(st.bs==2?({'🐊':{ls:.8,rg:.02},'🦖':{sw:120,ls:.3},'🦕':{sw:150,rg:.05}}):({'🐊':{ls:.5},'🦖':{sw:80},'🦕':{sw:100,rg:.03}}))[f.e]||{}:{},X3=st.bs?(f.big?(st.bs==2?2.5:1):(st.bs==2?7:3)):1;S.foes.push({...f,...AB,...(st.bs==2&&f.big?{bn:f.mb?'메인 보스 · 어둠의 킹 보라돈':'최종보스 · 어둠의 개 황제',rg:f.fb?.004:0}:{}),hp:f.hp*m*X3,mhp:f.hp*m*X3,atk:X3*f.atk*(f.big?1:1+Math.min(S.i,10)*.1),x:S.en.x+10+(f.big?110:0),t:0,k:0,team:1});S.spawnT=Math.max(2.3,6-n*.09)}
 $('wup').onclick=()=>{if(S.over||S.lvl>=9)return;const c=S.lvl*60;if(S.money>=c){S.money-=c;S.lvl++}};
 $('cannon').onclick=()=>{if(S.cannon<1||S.over)return;S.cannon=0;const d=150*(1+.25*P.up.k);
  S.foes.forEach(f=>{f.hp-=d;f.k=30});S.fx.push({t:.4,beam:1})};
@@ -416,10 +417,10 @@ function step(dt){
  S.cannon=Math.min(1,S.cannon+dt/(15*(1-.05*(P.up.q||0))));S.cd=S.cd.map(v=>Math.max(0,v-dt));
  if((S.spawnT-=dt)<=0)foe();
  for(const u of [...S.cats,...S.foes]){
-  const dir=u.team?1:-1,en=u.team?S.cats:S.foes,base=u.team?S.my:S.en;u.t-=dt;if(u.sl>0)u.sl-=dt;
+  const dir=u.team?1:-1,en=u.team?S.cats:S.foes,base=u.team?S.my:S.en;u.t-=dt;if(u.sl>0)u.sl-=dt;if(u.rg)u.hp=Math.min(u.mhp,u.hp+u.mhp*u.rg*dt);
   if(u.k>0){u.x-=dir*u.k*dt*3;u.k=Math.max(0,u.k-dt*60);continue}
   let tg=null,b=1e9;for(const o of en){const d=Math.abs(o.x-u.x);if(d<b){b=d;tg=o}}
-  if(tg&&b<=u.rng){if(u.t<=0){u.t=u.rate;if(u.sb){(S.sbs=S.sbs||[]).push({x0:u.x,x1:tg.x,tg,t:0,a:u.atk,tm:u.team});u.at=S.t}else{tg.hp-=u.atk*(u.team==0&&Math.random()<.03*(P.up.x||0)?2:1);if(u.sw){for(const o of en)if(o!==tg&&Math.abs(o.x-tg.x)<u.sw){o.hp-=u.atk*.8;if(o.hp>0&&!o.kb){o.kb=1;o.k=12}}S.fx.push({x:tg.x-40,t:.25},{x:tg.x+40,t:.25})}u.at=S.t;if(tg.hp>0&&tg.hp<tg.mhp*.5&&!tg.kb&&!tg.big){tg.kb=1;tg.k=14}S.fx.push({x:tg.x,t:.2})}}}
+  if(tg&&b<=u.rng){if(u.t<=0){u.t=u.rate;if(u.sb){(S.sbs=S.sbs||[]).push({x0:u.x,x1:tg.x,tg,t:0,a:u.atk,tm:u.team});u.at=S.t}else{tg.hp-=u.atk*(u.team==0&&Math.random()<.03*(P.up.x||0)?2:1);if(u.ls)u.hp=Math.min(u.mhp,u.hp+u.atk*u.ls);if(u.sw){for(const o of en)if(o!==tg&&Math.abs(o.x-tg.x)<u.sw){o.hp-=u.atk*.8;if(o.hp>0&&!o.kb){o.kb=1;o.k=12}}S.fx.push({x:tg.x-40,t:.25},{x:tg.x+40,t:.25})}u.at=S.t;if(tg.hp>0&&tg.hp<tg.mhp*.5&&!tg.kb&&!tg.big){tg.kb=1;tg.k=14}S.fx.push({x:tg.x,t:.2})}}}
   else if(Math.abs(base.x-u.x)<=u.rng){if(u.t<=0){u.t=u.rate;base.hp-=u.atk;u.at=S.t;S.fx.push({x:base.x,t:.2})}}
   else u.x+=dir*u.spd*dt*(u.sl>0?.45:1);
   if(u.rng>100&&u.rng<300&&u.team==0&&Math.abs(S.en.x-u.x)>u.rng*.45&&!(tg&&b<u.rng*.45)&&(b<=u.rng||Math.abs(S.en.x-u.x)<=u.rng))u.x-=u.spd*dt*.5}
