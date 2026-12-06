@@ -110,7 +110,7 @@ const FOES=[
  {e:'🦖',hp:2500,atk:80,spd:34,rng:44,rate:1.3,r:80},
  {e:'🦕',hp:5000,atk:120,spd:38,rng:50,rate:1.2,r:90},
  {e:'🐉',hp:16000,atk:70,spd:18,rng:90,rate:1.8,r:200,big:2.2,bn:'메인 보스 · 킹 보라돈',mb:1},
- {e:'🐺',hp:60000,atk:650,spd:30,rng:75,rate:1.1,r:400,big:2,bn:'최종보스 · 개 군단 황제',fb:1}];
+ {e:'🐺',hp:150000,atk:1500,spd:36,rng:100,rate:.9,r:400,big:2.2,sw:130,bn:'최종보스 · 개 군단 황제',fb:1}];
 const STG=[
  {n:'한국',e:'🇰🇷',hp:1200,foes:[0,1],rw:150,sky:'#9fd8f5',gr:'#7bbf5a'},
  {n:'일본',e:'🇯🇵',hp:2200,foes:[0,1,2],rw:250,sky:'#f7c6d4',gr:'#8bb86a'},
@@ -351,7 +351,7 @@ function upb(k){const c=(P.up[k]+1)*120;if(P.gold>=c&&P.up[k]<8){P.gold-=c;P.up[
 let CHS=null;const CHI=['🏯','🌍','🚀'],CHD=['일본 열도를 지켜라','세계 각국을 돌파하라','우주로 진출하라'];
 function CHAPS(){return CHN.map((n,k)=>{let c=0,d=0;STG.forEach((s,i)=>{if(chOf(i)==k){c++;if(P.clear.includes(i))d++}});return `<button class=card style="font-size:22px" ${chOpen(k)?'':'disabled'} onclick="CHS=${k};home()">${chOpen(k)?CHI[k]:'🔒'} ${n}<small>${chOpen(k)?CHD[k]:'세계편을 모두 클리어하면 열려요'} · 클리어 ${d}/${c}</small></button>`}).join('')+`<div class=card>출전 덱 ${P.deck.map(i=>`<img src="${ic(CATS[i].e)}">`).join('')}<small>강화 탭에서 바꿔요</small></div><button ${P.gold<300?'disabled':''} onclick="refill()">⚡ 피로도 +20 충전 300💰</button><button onclick="codeUI()">💾 저장 코드 (다른 기기로 옮기기)</button>`}
 const EMAX=100,EREG=60000,eCost=i=>5+Math.min(15,Math.floor(i/3));
-function nrg(){const t=Date.now();if(P.en==null){P.en=EMAX;P.et=t}if(!P.g100){P.g100=1;P.en=Math.max(P.en,EMAX);P.et=t;try{save()}catch(e){}}const g=Math.floor((t-P.et)/EREG);if(g>0){P.en=Math.min(EMAX,P.en+g);P.et=P.en>=EMAX?t:P.et+g*EREG}return P.en}
+function nrg(){const t=Date.now();if(P.en==null){P.en=EMAX;P.et=t}if(!P.dinoR){P.dinoR=1;const di=STG.findIndex(q=>q.bs);if(P.clear&&P.clear.includes(di)){P.clear=P.clear.filter(c=>c!==di)}try{save()}catch(e){}}if(!P.g100){P.g100=1;P.en=Math.max(P.en,EMAX);P.et=t;try{save()}catch(e){}}const g=Math.floor((t-P.et)/EREG);if(g>0){P.en=Math.min(EMAX,P.en+g);P.et=P.en>=EMAX?t:P.et+g*EREG}return P.en}
 function enTxt(){const n=nrg();return n+'/'+EMAX+(n<EMAX?' ('+Math.max(0,Math.ceil((EREG-(Date.now()-P.et))/1000))+'초)':'')}
 function refill(){if(P.gold<300)return;P.gold-=300;nrg();P.en=Math.min(EMAX,P.en+20);save();home()}
 function toast(t){const o=$('toast');o.textContent=t;o.style.display='block';setTimeout(()=>o.style.display='none',1800)}
