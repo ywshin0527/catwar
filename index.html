@@ -115,7 +115,11 @@ const FOES=[
  {e:'👻',hp:45000,atk:2800,spd:40,rng:45,rate:1.1,r:90,ev:.4,gh:1},
  {e:'🐽',hp:35000,atk:3500,spd:90,rng:35,rate:.8,r:80,sw:90},
  {e:'🗿',hp:40000,atk:150,spd:15,rng:100,rate:2,r:300,big:2.4,bn:'메인 보스 · 거대 골렘',mb:1,fake:'9,999,999'},
- {e:'😈',hp:900000,atk:5000,spd:34,rng:110,rate:.9,r:500,big:2.3,sw:150,rg:.0003,bn:'최종보스 · 마왕견 다크로드',fb:1}];
+ {e:'😈',hp:900000,atk:5000,spd:34,rng:110,rate:.9,r:500,big:2.3,sw:150,rg:.0003,bn:'최종보스 · 마왕견 다크로드',fb:1},
+ {e:'👽',hp:25000,atk:2500,spd:50,rng:160,rate:1.2,r:70},
+ {e:'☄️',hp:30000,atk:3000,spd:110,rng:35,rate:.8,r:80,sw:100},
+ {e:'🌑',hp:60000,atk:200,spd:12,rng:110,rate:2,r:300,big:2.4,bn:'메인 보스 · 그림자 행성곰',mb:1,fake:'99,999,999'},
+ {e:'👾',hp:1200000,atk:6000,spd:36,rng:130,rate:.9,r:600,big:2.4,sw:180,rg:.0003,bn:'최종보스 · 우주 대마왕',fb:1}];
 const STG=[
  {n:'한국',e:'🇰🇷',hp:1200,foes:[0,1],rw:150,sky:'#9fd8f5',gr:'#7bbf5a'},
  {n:'일본',e:'🇯🇵',hp:2200,foes:[0,1,2],rw:250,sky:'#f7c6d4',gr:'#8bb86a'},
@@ -151,7 +155,8 @@ const STG=[
  {n:'인도네시아',e:'🇮🇩',hp:38000,foes:[3,4],rw:2800,sky:'#a8f0d8',gr:'#4f9f58'},
  {n:'노르웨이',e:'🇳🇴',hp:42000,foes:[4],rw:3000,sky:'#c0d8f0',gr:'#e8eef2'},
  {n:'공룡 화산섬',e:'🌋',hp:50000,foes:[3,4,5],rw:5000,sky:'#4a2148',gr:'#5a4038',bs:1,x:1},
- {n:'어둠의 성',e:'🏰',hp:150000,foes:[8,9,10],rw:12000,sky:'#14081c',gr:'#2e2434',bs:2,mbI:11,fbI:12,x:1}];
+ {n:'어둠의 성',e:'🏰',hp:150000,foes:[8,9,10],rw:12000,sky:'#14081c',gr:'#2e2434',bs:2,mbI:11,fbI:12,x:1},
+ {n:'블랙홀',e:'🕳️',ch:2,hp:200000,foes:[13,14],rw:15000,sky:'#05020c',gr:'#2a2440',bs:3,mbI:15,fbI:16,x:1}];
 const STORY=[
 ['평화롭던 고양이 왕국에 어느 날, 개 군단이 쳐들어왔다.','왕국의 용사 고양이들이 일어섰다. 모험의 시작은 한국!'],
 ['한국을 지켰다. 하지만 적의 우두머리는 바다 건너에 있다.','벚꽃이 흩날리는 일본으로!'],
@@ -175,7 +180,7 @@ function vdraw(){const g=V.g,w=V.w,h=V.h,t=V.t,gy=h*.7,s=V.s;
  g.save();g.translate(w-70+Math.sin(t*30)*(V.n%2?3:0),gy+40);drawU(g,FOES[s.foes[s.foes.length-1]].e,70+Math.min(t,2)*15,t*6);g.restore();
  g.fillStyle='#fff';g.font='bold 26px sans-serif';g.textAlign='left';g.textBaseline='alphabetic';g.fillText(s.e+' '+s.n,16,40);
  g.fillStyle='rgba(0,0,0,'+Math.max(0,1-t*2.5)+')';g.fillRect(0,0,w,h)}
-const LOOK={'🐱':['#f6f6f6'],'😼':['#8d8d9a','shield'],'😾':['#e08a3c','axe'],'🥷':['#2f2f3a','mask'],'😺':['#ecc983','bow'],'🧙':['#8a66d8','hat'],'🦁':['#e6a52f','mane'],'🦸':['#f0f0f0','cape'],'🐶':['#b98a5a','dog'],'🐗':['#7d5a46','boar'],'🐻':['#5e402d','bear'],'🐊':['#4f9f4f','croc'],'🦖':['#8e5cc4','rex'],'🦕':['#b45cf0','rex'],'🐉':['#5b2a8c','rex'],'🐺':['#3b3646','dog'],'💀':['#e8e2d0','dog'],'👻':['#c8d4f0','bear'],'🐽':['#b8322a','boar'],'🗿':['#7a7a86','bear'],'😈':['#4a0e1e','dog'],'🔥':['#ff7a3c','flame'],'⚔️':['#9aa6b8','knight'],'👑':['#ffe27a','crown'],'🦜':['#c9a06a','mask'],'🤖':['#9ab0c4','knight'],'🧹':['#3b8a4a','hat'],'🎅':['#e04545','santa'],'⛄':['#f4f8ff','snow'],'🍙':['#fffdf6','_cat'],'🍡':['#cfe8ff','_bun'],'🍑':['#ffe0a8','_bear'],'🌸':['#ffd0e6','_cat'],'🐲':['#5ac07a','dragon'],'🐯':['#f2a43a','shield'],'🐼':['#f4f4f4','shield'],'🐨':['#b8bcc8','_bear'],'🦊':['#ee7a3c','mask'],'🐰':['#fff0f5','_bun'],'🐸':['#6fcf6f','shield'],'🐵':['#b07a4a','axe'],'🦄':['#f6d6ff','crown'],'🦉':['#a07a5a','hat'],'🐙':['#d04a8a','mane'],'🦈':['#6a8ab8','cape'],'⚡':['#ffe84a','flame'],'🌊':['#4ab8e8','hat'],'🪨':['#8c8c8c','mane'],'🌈':['#ffb0e0','crown'],'⭐':['#fff3a0','cape'],'🔫':['#6b7a5a','sniper']};
+const LOOK={'🐱':['#f6f6f6'],'😼':['#8d8d9a','shield'],'😾':['#e08a3c','axe'],'🥷':['#2f2f3a','mask'],'😺':['#ecc983','bow'],'🧙':['#8a66d8','hat'],'🦁':['#e6a52f','mane'],'🦸':['#f0f0f0','cape'],'🐶':['#b98a5a','dog'],'🐗':['#7d5a46','boar'],'🐻':['#5e402d','bear'],'🐊':['#4f9f4f','croc'],'🦖':['#8e5cc4','rex'],'🦕':['#b45cf0','rex'],'🐉':['#5b2a8c','rex'],'🐺':['#3b3646','dog'],'💀':['#e8e2d0','dog'],'👻':['#c8d4f0','bear'],'🐽':['#b8322a','boar'],'🗿':['#7a7a86','bear'],'😈':['#4a0e1e','dog'],'👽':['#7be05a','dog'],'☄️':['#e07a2a','boar'],'🌑':['#2a2a48','bear'],'👾':['#6a1fb0','dog'],'🔥':['#ff7a3c','flame'],'⚔️':['#9aa6b8','knight'],'👑':['#ffe27a','crown'],'🦜':['#c9a06a','mask'],'🤖':['#9ab0c4','knight'],'🧹':['#3b8a4a','hat'],'🎅':['#e04545','santa'],'⛄':['#f4f8ff','snow'],'🍙':['#fffdf6','_cat'],'🍡':['#cfe8ff','_bun'],'🍑':['#ffe0a8','_bear'],'🌸':['#ffd0e6','_cat'],'🐲':['#5ac07a','dragon'],'🐯':['#f2a43a','shield'],'🐼':['#f4f4f4','shield'],'🐨':['#b8bcc8','_bear'],'🦊':['#ee7a3c','mask'],'🐰':['#fff0f5','_bun'],'🐸':['#6fcf6f','shield'],'🐵':['#b07a4a','axe'],'🦄':['#f6d6ff','crown'],'🦉':['#a07a5a','hat'],'🐙':['#d04a8a','mane'],'🦈':['#6a8ab8','cape'],'⚡':['#ffe84a','flame'],'🌊':['#4ab8e8','hat'],'🪨':['#8c8c8c','mane'],'🌈':['#ffb0e0','crown'],'⭐':['#fff3a0','cape'],'🔫':['#6b7a5a','sniper']};
 const IC={};
 function ic(e,ev){const k=e+(ev?'*':'');if(IC[k])return IC[k];const c=document.createElement('canvas');c.width=c.height=56;const g=c.getContext('2d');g.translate(34,54);drawU(g,e,38,1,ev);return IC[k]=c.toDataURL()}
 const HX=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
@@ -205,7 +210,7 @@ function catHead(g,c,e,f,bear){
  if(f){g.strokeStyle='rgba(20,10,5,.8)';g.lineWidth=1;g.beginPath();g.moveTo(-19,-33.5);g.lineTo(-12.5,-31.5);g.moveTo(-9.5,-31.6);g.lineTo(-3,-33.6);g.stroke()}
 }
 function drawU(g,e,s,t,ev,ap){ap=ap||0;
- const [c0,a]=LOOK[e],c=ev?MIX(c0,'#ffe9a8',.55):c0,f='🐶🐗🐻🐊🦖🦕🐉🐺💀👻🐽🗿😈'.includes(e),w=Math.sin(t)*3,dk=LUM(c)<.3,ol='rgba(25,15,8,.45)';
+ const [c0,a]=LOOK[e],c=ev?MIX(c0,'#ffe9a8',.55):c0,f='🐶🐗🐻🐊🦖🦕🐉🐺💀👻🐽🗿😈👽☄️🌑👾'.includes(e),w=Math.sin(t)*3,dk=LUM(c)<.3,ol='rgba(25,15,8,.45)';
  g.save();g.scale(s/40,s/40);g.lineJoin='round';
  EL(g,2,-.4,a&&a[0]=='_'?18:22,3.2,'rgba(0,0,0,.28)');EL(g,2,-.4,12,1.8,'rgba(0,0,0,.25)');
  if(ev){g.shadowColor='rgba(255,210,80,.9)';g.shadowBlur=14}
@@ -410,7 +415,7 @@ function barUI(){const bar=$('bar');bar.innerHTML='';
 function spawn(k){const c=S.dk[k];if(S.over||S.money<c.c||S.cd[k]>0)return;S.money-=c.c;S.cd[k]=c.cd*(1-.04*(P.up.c||0));
  const m=mul(c.lv);S.cats.push({...c,hp:c.hp*m*(1+.06*(P.up.b||0)),mhp:c.hp*m*(1+.06*(P.up.b||0)),atk:c.atk*m*(1+.06*(P.up.a||0)),spd:c.spd*(1+.04*(P.up.s||0)),evo:c.lv>=10,x:S.my.x-10,t:0,k:0,team:0})}
 function foe(){const n=S.wave++,p=st.foes;let k=p[Math.min(p.length-1,Math.floor(Math.random()*Math.random()*(1+n/4)))];
- if(st.bs&&n==6&&!S.mbX){S.mbX=1;k=st.mbI||FOES.findIndex(q=>q.mb);S.ban={t:3,s:st.bs==2?'⚠ 메인 보스 등장! 거대 골렘':'⚠ 메인 보스 등장! 킹 보라돈'}}else if(st.bs&&S.mbX==1&&!S.foes.some(q=>q.mb&&q.hp>0)&&!S.fbX&&n>=10){S.fbX=1;k=st.fbI||FOES.findIndex(q=>q.fb);S.ban={t:3.5,s:st.bs==2?'⚠ 최종보스 등장! 마왕견 다크로드':'⚠ 최종보스 등장! 개 군단 황제'}}else if(n%10==9)k=p[p.length-1];else if(FOES[k].r>=30&&S.foes.some(f=>f.r>=30))k=p[0];const f=FOES[k],m=f.big?1:1+Math.min(S.i,10)*.14;
+ if(st.bs&&n==6&&!S.mbX){S.mbX=1;k=st.mbI||FOES.findIndex(q=>q.mb);S.ban={t:3,s:'⚠ '+FOES[k].bn.replace(' · ',' 등장! ')}}else if(st.bs&&S.mbX==1&&!S.foes.some(q=>q.mb&&q.hp>0)&&!S.fbX&&n>=10){S.fbX=1;k=st.fbI||FOES.findIndex(q=>q.fb);S.ban={t:3.5,s:'⚠ '+FOES[k].bn.replace(' · ',' 등장! ')}}else if(n%10==9)k=p[p.length-1];else if(FOES[k].r>=30&&S.foes.some(f=>f.r>=30))k=p[0];const f=FOES[k],m=f.big?1:1+Math.min(S.i,10)*.14;
  const AB=st.bs==1&&!f.big?(({'🐊':{ls:.5},'🦖':{sw:80},'🦕':{sw:100,rg:.03}}))[f.e]||{}:{},X3=st.bs==1&&!f.big?3:1;S.foes.push({...f,...AB,hp:f.hp*m*X3,mhp:f.hp*m*X3,atk:X3*f.atk*(f.big?1:1+Math.min(S.i,10)*.1),x:S.en.x+10+(f.big?110:0),t:0,k:0,team:1});S.spawnT=Math.max(2.3,6-n*.09)}
 $('wup').onclick=()=>{if(S.over||S.lvl>=9)return;const c=S.lvl*60;if(S.money>=c){S.money-=c;S.lvl++}};
 $('cannon').onclick=()=>{if(S.cannon<1||S.over)return;S.cannon=0;const d=150*(1+.25*P.up.k);
