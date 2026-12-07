@@ -40,6 +40,11 @@ canvas{width:100%;flex:1;min-height:0;display:block}
 </style>
 </head>
 <body>
+<!-- MAINT START: 점검 화면. 점검이 끝나면 이 블록(MAINT START~END)을 지우면 됩니다 -->
+<div id="maint" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:#f3e7d3;font-family:system-ui,sans-serif;text-align:center;color:#3a2a1a"><div style="max-width:420px;background:#fffaf0;border:3px solid #3a2a1a;border-radius:20px;padding:28px 22px"><div style="font-size:56px;line-height:1">🛠️🐱</div><h1 style="font-size:24px;margin:14px 0 8px">점검 중이에요</h1><p style="font-size:16px;line-height:1.6;margin:0">고양이 대전쟁 <b>대규모 업데이트</b>를 준비하고 있어요.<br>조금만 기다려 주세요!</p><p style="font-size:13px;color:#7a6a5a;margin:14px 0 0">저장된 기록은 그대로 남아 있어요.</p></div></div>
+<script>document.addEventListener('keydown',e=>e.stopPropagation(),true)</script>
+<!-- MAINT END -->
+
 <div id="home" class="scr on">
  <div id="hd"><span>🐱 고양이 대전쟁 <small id="acc" style="font-size:11px;font-weight:400">💾 이 기기에만 저장</small></span><span><button id="mus" style="padding:2px 8px">🔊</button> ⚡ <span id="en"></span> · 💰 <span id="gold"></span></span></div>
  <div id="tabs"><button data-t="map">🗺 출격</button><button data-t="up">⬆ 강화</button><button data-t="gc">🎁 뽑기</button></div>
