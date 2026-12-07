@@ -381,7 +381,7 @@ function base(x,c){const g=ctx,y=G,tt=performance.now()/1000;
  g.fillStyle=LGr(g,x,0,x+20,0,[SH(c,.1),SH(c,-.35)]);g.beginPath();g.moveTo(x+1,y-84);for(let k=0;k<=10;k++)g.lineTo(x+1+k*1.9,y-84+Math.sin(tt*4-k*.6)*1.6*k/10);for(let k=10;k>=0;k--)g.lineTo(x+1+k*1.9,y-74+Math.sin(tt*4-k*.6)*1.6*k/10);g.fill()}
 const mul=lv=>1.3*(1+.2*(lv-1)+(lv>=10?.5:0));
 let tab='map',gmsg='';
-function home(){P.up=P.up||{};P.cats=P.cats||{};P.deck=P.deck||[];if(P.cats[AIX]){P.cats[AIX]=10;if(!P.deck.includes(AIX))P.deck.unshift(AIX)}else P.deck=P.deck.filter(i=>i!=AIX);if(ID!=ADMID){delete P.cats[ADM];P.deck=P.deck.filter(i=>i!=ADM)}else{if(P.cats[ADM]!=9999||!P.deck.includes(ADM)){P.cats[ADM]=9999;if(!P.deck.includes(ADM))P.deck.unshift(ADM);save()}}UPS.forEach(u=>{P.up[u[0]]=P.up[u[0]]||0});
+function home(){P.up=P.up||{};P.cats=P.cats||{};P.deck=P.deck||[];if(P.cats[AIX]){if(!P.aiFix){P.aiFix=1;P.cats[AIX]=1;save()}if(!P.deck.includes(AIX))P.deck.unshift(AIX)}else P.deck=P.deck.filter(i=>i!=AIX);if(ID!=ADMID){delete P.cats[ADM];P.deck=P.deck.filter(i=>i!=ADM)}else{if(P.cats[ADM]!=9999||!P.deck.includes(ADM)){P.cats[ADM]=9999;if(!P.deck.includes(ADM))P.deck.unshift(ADM);save()}}UPS.forEach(u=>{P.up[u[0]]=P.up[u[0]]||0});
  $('gold').textContent=P.gold;$('en').textContent=enTxt();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
  let h='';
@@ -389,7 +389,7 @@ function home(){P.up=P.up||{};P.cats=P.cats||{};P.deck=P.deck||[];if(P.cats[AIX]
   return `<button class=card ${ok?'':'disabled'} onclick="play(${i})">${s.e} ${s.n} ${P.clear.includes(i)?'✅':ok?'':'🔒'}<small>적 성 ${s.hp} · 보상 ${s.rw}💰 · ⚡${eCost(i)}</small></button>`}).join('');
  if(tab=='up'){
   h=`<div>출전 덱 ${P.deck.filter(x=>!pin(x)).length}/10 · 고양이의 [출전] 버튼으로 넣고 빼요</div>`+CATS.map((c,i)=>{
-   if(c.adm&&ID!=ADMID)return '';if(c.lz)return P.cats[i]?`<div class="card on"><img src="${ic(c.e,1)}"> 한정 ${c.n} Lv10<small>전투 손패에 고정 · 쿨타임마다 계속 소환할 수 있어요</small></div>`:'';const lv=P.cats[i];if(!lv)return `<div class="card off">❔ 미획득<small>${RN[c.rar]}</small></div>`;
+   if(c.adm&&ID!=ADMID)return '';const lv=P.cats[i];if(!lv)return `<div class="card off">❔ 미획득<small>${RN[c.rar]}</small></div>`;
    const cost=RCOST[c.rar]*lv;
    return `<div class="card ${P.deck.includes(i)?'on':''}" ><img src="${ic(c.e,lv>=10)}"> ${RN[c.rar]} ${c.n} Lv${lv}${lv>=10?' ✨진화':''}<button class="${P.deck.includes(i)?'pri':''}" onclick="dk(${i})">${P.deck.includes(i)?'출전중 ✓':'출전'}</button><small>HP ${Math.round(c.hp*mul(lv))} · 공격 ${Math.round(c.atk*mul(lv))}</small><button ${lv>=10||P.gold<cost?'disabled':''} onclick="event.stopPropagation();upc(${i})">${lv>=10?'MAX':cost+'💰'}</button></div>`}).join('')
   +'<div>기지 스킬 (하나 골라요)</div>'+Object.keys(SKS).map(k=>`<div class="card ${(P.skill||'m')==k?'on':''}">${SKS[k].e} ${SKS[k].n}<button class="${(P.skill||'m')==k?'pri':''}" onclick="setSk('${k}')">${(P.skill||'m')==k?'선택중 ✓':'선택'}</button><small>${SKS[k].d}</small></div>`).join('')
@@ -425,7 +425,7 @@ function gachaUI(){const f=feat(),c=CATS[f],left=7-new Date().getDay(),B=(g,l,n,
 const bonus=()=>-1;
 function pick(lim){if(Math.random()<.002)return CATS.findIndex(c=>c.lz);if(lim){const b=bonus();if(b>=0&&Math.random()<.0075)return b}if(lim&&Math.random()<.0075&&!CATS[feat()].lz)return feat();const q=Math.min(.999,Math.random()+.01*(P.up.l||0)),rar=lim?(q<.55?2:q<.8?3:q<.95?4:5):(q<.5?1:q<.78?2:q<.93?3:q<.99?4:5),pool=CATS.map((c,i)=>i).filter(i=>CATS[i].rar==rar);return pool[Math.floor(Math.random()*pool.length)]}
 function roll(n,lim){const cost=(lim?500:200)*(n==10?9:1);if(P.gold<cost)return;P.gold-=cost;const out=[];
- for(let t=0;t<n;t++){const i=pick(lim),had=P.cats[i];P.cats[i]=had?Math.min(10,had+1):1;if(CATS[i].lz)P.cats[i]=10;if(!had&&!CATS[i].lz&&P.deck.length<10)P.deck.push(i);out.push({i,had,lv:P.cats[i]})}
+ for(let t=0;t<n;t++){const i=pick(lim),had=P.cats[i];P.cats[i]=had?Math.min(10,had+1):1;if(!had&&!CATS[i].lz&&P.deck.length<10)P.deck.push(i);out.push({i,had,lv:P.cats[i]})}
  save();anim(out,lim)}
 function bigic(e){const c=document.createElement('canvas');c.width=c.height=220;const g=c.getContext('2d');g.translate(130,205);drawU(g,e,140,1,0);return c.toDataURL()}
 function anim(out,lim){const o=$('gm');let b={r:0,i:0};out.forEach(x=>{if(CATS[x.i].rar>b.r)b={r:CATS[x.i].rar,i:x.i}});
