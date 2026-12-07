@@ -390,7 +390,7 @@ const UPS=[['w','지갑 성장 (돈 빨리 차요)'],['h','내 성 체력'],['k'
 const RCOST=[0,60,120,250,500,900,1500,0];
 const chOpen=k=>k==1||STG.every((s,i)=>chOf(i)!=1||s.x||P.clear.includes(i));const CHN=['일본편','세계편','우주편'],chOf=i=>STG[i].ch??(i==9?2:1),prevIn=i=>{for(let j=i-1;j>=0;j--)if(chOf(j)==chOf(i))return j;return -1};
 const wk=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());return Math.floor(d/864e5/7)};
-const LIM=[19,15,16,17,18,11,12,13,14],RC=['','#bbb','#5ac8fa','#ffd60a','#bf5af2','#ff453a','#30d158','#ff2d55'],feat=()=>{const w=wk();return LIM[(Math.max(w,2969)-2969)%LIM.length]};
+const LIM=[38,19,15,16,17,18,11,12,13,14],RC=['','#bbb','#5ac8fa','#ffd60a','#bf5af2','#ff453a','#30d158','#ff2d55'],feat=()=>{const w=wk();return LIM[(Math.max(w,2970)-2970)%LIM.length]};
 function gachaUI(){const f=feat(),c=CATS[f],left=7-new Date().getDay(),B=(g,l,n,k)=>`<button class=pri style="${l?'background:#ff453a;':''}" ${P.gold<g?'disabled':''} onclick="roll(${n},${l})">${k} ${n}회 ${g}💰</button>`;
  return `<div class=card style="border-color:#ff453a"><img src="${ic(c.e)}"> 이번 주 한정: ${c.n}<small>일요일마다 교체 · ${left}일 남음 · 한정 뽑기에서 0.75% 등장</small></div>`+(bonus()>=0?`<div class=card style="border-color:#5ac8fa"><img src="${ic('⛄')}"> 깜짝 한정: 눈사냥<small>지금 바로 등장! · 다음 주까지 · 한정 뽑기에서 0.75% 추가 등장</small></div>`:'')+B(200,0,1,'일반')+B(1800,0,10,'일반')+B(500,1,1,'한정')+B(4500,1,10,'한정')+`<div class=card><small>일반: 일반50 레어28 슈퍼레어15 울트라6 전설1(%)<br>한정: 레어 이상 확정 + 이번 주 한정 고양이 0.75%<br>중복이면 레벨 +1<br>✨ 일반·한정 뽑기 모두 0.2% 확률로 한정 AI냥 등장</small></div>`}
 const bonus=()=>-1;
