@@ -353,14 +353,14 @@ function base(x,c){const g=ctx,y=G,tt=performance.now()/1000;
  g.fillStyle=LGr(g,x,0,x+20,0,[SH(c,.1),SH(c,-.35)]);g.beginPath();g.moveTo(x+1,y-84);for(let k=0;k<=10;k++)g.lineTo(x+1+k*1.9,y-84+Math.sin(tt*4-k*.6)*1.6*k/10);for(let k=10;k>=0;k--)g.lineTo(x+1+k*1.9,y-74+Math.sin(tt*4-k*.6)*1.6*k/10);g.fill()}
 const mul=lv=>1+.2*(lv-1)+(lv>=10?.5:0);
 let tab='map',gmsg='';
-function home(){P.up=P.up||{};P.cats=P.cats||{};P.deck=P.deck||[];if(ID!=ADMID){delete P.cats[ADM];P.deck=P.deck.filter(i=>i!=ADM)}else if(P.cats[ADM]!=9999){P.cats[ADM]=9999;save()}UPS.forEach(u=>{P.up[u[0]]=P.up[u[0]]||0});
+function home(){P.up=P.up||{};P.cats=P.cats||{};P.deck=P.deck||[];if(ID!=ADMID){delete P.cats[ADM];P.deck=P.deck.filter(i=>i!=ADM)}else{if(P.cats[ADM]!=9999||!P.deck.includes(ADM)){P.cats[ADM]=9999;if(!P.deck.includes(ADM))P.deck.unshift(ADM);save()}}UPS.forEach(u=>{P.up[u[0]]=P.up[u[0]]||0});
  $('gold').textContent=P.gold;$('en').textContent=enTxt();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
  let h='';
  if(tab=='map')h=`<div style="display:flex;gap:6px">${CHN.map((n,k)=>`<button class="${k==CHS?'pri':''}" style="flex:1" ${chOpen(k)?'':'disabled'} onclick="CHS=${k};home()">${chOpen(k)?'':'🔒'}${n}</button>`).join('')}<button onclick="CHS=null;home()">◀</button></div><div class=card>출전 덱 ${P.deck.map(i=>`<img src="${ic(CATS[i].e)}">`).join('')}<small>강화 탭에서 바꿔요</small></div>`+STG.map((s,i)=>{if(chOf(i)!=CHS)return '';const j=prevIn(i),ok=j<0||P.clear.includes(j);
   return `<button class=card ${ok?'':'disabled'} onclick="play(${i})">${s.e} ${s.n} ${P.clear.includes(i)?'✅':ok?'':'🔒'}<small>적 성 ${s.hp} · 보상 ${s.rw}💰 · ⚡${eCost(i)}</small></button>`}).join('');
  if(tab=='up'){
-  h=`<div>출전 덱 ${P.deck.length}/10 · 고양이의 [출전] 버튼으로 넣고 빼요</div>`+CATS.map((c,i)=>{
+  h=`<div>출전 덱 ${P.deck.filter(x=>x!=ADM).length}/10 · 고양이의 [출전] 버튼으로 넣고 빼요</div>`+CATS.map((c,i)=>{
    if(c.adm&&ID!=ADMID)return '';const lv=P.cats[i];if(!lv)return `<div class="card off">❔ 미획득<small>${RN[c.rar]}</small></div>`;
    const cost=RCOST[c.rar]*lv;
    return `<div class="card ${P.deck.includes(i)?'on':''}" ><img src="${ic(c.e,lv>=10)}"> ${RN[c.rar]} ${c.n} Lv${lv}${lv>=10?' ✨진화':''}<button class="${P.deck.includes(i)?'pri':''}" onclick="dk(${i})">${P.deck.includes(i)?'출전중 ✓':'출전'}</button><small>HP ${Math.round(c.hp*mul(lv))} · 공격 ${Math.round(c.atk*mul(lv))}</small><button ${lv>=10||P.gold<cost?'disabled':''} onclick="event.stopPropagation();upc(${i})">${lv>=10?'MAX':cost+'💰'}</button></div>`}).join('')
@@ -376,7 +376,7 @@ function home(){P.up=P.up||{};P.cats=P.cats||{};P.deck=P.deck||[];if(ID!=ADMID){
  $('pane').innerHTML=h;
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;home()});
-function dk(i){const j=P.deck.indexOf(i);if(j>=0){if(P.deck.length>1)P.deck.splice(j,1)}else if(P.deck.length<10)P.deck.push(i);save();home()}
+function dk(i){if(i==ADM)return;const j=P.deck.indexOf(i);if(j>=0){if(P.deck.length>1)P.deck.splice(j,1)}else if(P.deck.filter(x=>x!=ADM).length<10)P.deck.push(i);save();home()}
 function upc(i){const c=RCOST[CATS[i].rar]*P.cats[i];if(P.gold>=c&&P.cats[i]<10){P.gold-=c;P.cats[i]++;save();home()}}
 function upb(k){const c=(P.up[k]+1)*120;if(P.gold>=c&&P.up[k]<8){P.gold-=c;P.up[k]++;save();home()}}
 let CHS=null;const CHI=['🏯','🌍','🚀'],CHD=['일본 열도를 지켜라','세계 각국을 돌파하라','우주로 진출하라'];
