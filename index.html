@@ -434,7 +434,7 @@ function step(dt){
  const mx=200+(S.lvl-1)*550;
  S.money=Math.min(mx,S.money+dt*(18+S.lvl*8+P.up.w*3));S.mx=mx;
  S.cannon=Math.min(1,S.cannon+dt/(15*(1-.05*(P.up.q||0))));S.cd=S.cd.map(v=>Math.max(0,v-dt));
- if((S.spawnT-=dt)<=0)foe();
+ if(!S.nk&&(S.spawnT-=dt)<=0)foe();
  for(const u of [...S.cats,...S.foes]){
   const dir=u.team?1:-1,en=u.team?S.cats:S.foes,base=u.team?S.my:S.en;u.t-=dt;if(u.sl>0)u.sl-=dt;if(u.rg)u.hp=Math.min(u.mhp,u.hp+u.mhp*u.rg*dt);
   if(u.k>0){u.x-=dir*u.k*dt*3;u.k=Math.max(0,u.k-dt*60);continue}
