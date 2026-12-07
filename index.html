@@ -452,7 +452,7 @@ function go(i){music('battle');
  st=STG[i];$('home').classList.remove('on');$('battle').classList.add('on');fit();
  const dk=P.deck.map(id=>({id,...CATS[id],lv:P.cats[id]}));
  S={i,dk,money:60+25*(P.up.m||0),lvl:1,t:0,cats:[],foes:[],fx:[],cd:dk.map(()=>0),spawnT:4,wave:0,cannon:0,over:false,
-  my:{hp:2500*(1+.3*P.up.h),x:L-30},en:{hp:st.hp,x:30}};
+  my:{hp:2500*(1+.3*P.up.h)*(st.hd?st.hd*25:st.bs?20:1),x:L-30},en:{hp:st.hp,x:30}};
  S.my.mhp=S.my.hp;S.en.mhp=S.en.hp;
  S.hand=dealHand(dk.length);barUI();return;
  dk.forEach((c,k)=>{const b=document.createElement('button');b.className='u';b.innerHTML=`<b><img src="${ic(c.e,c.lv>=10)}"></b><span>${c.c}</span><i></i>`;b.onclick=()=>spawn(k);$('bar').appendChild(b)});
