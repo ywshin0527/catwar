@@ -42,7 +42,7 @@ canvas{width:100%;flex:1;min-height:0;display:block}
 <body>
 <div id="home" class="scr on">
  <div id="hd"><span>🐱 고양이 대전쟁 <small id="acc" style="font-size:11px;font-weight:400">💾 이 기기에만 저장</small></span><span><button id="mus" style="padding:2px 8px">🔊</button> ⚡ <span id="en"></span> · 💰 <span id="gold"></span></span></div>
- <div id="tabs"><button data-t="map">🗺 출격</button><button data-t="up">⬆ 강화</button><button data-t="gc">🎁 뽑기</button></div>
+ <div id="tabs"><button data-t="map">🗺 출격</button><button data-t="up">⬆ 강화</button><button data-t="gc">🎁 뽑기</button><button data-t="fs">🎣 낚시</button></div>
  <div id="pane"></div>
 </div>
 <div id="battle" class="scr">
@@ -413,12 +413,62 @@ function home(){P.up=P.up||{};P.cats=P.cats||{};P.deck=P.deck||[];if(P.cats[AIX]
   <button class=pri ${P.gold<200?'disabled':''} onclick="roll(1)">1회 뽑기 200💰</button>
   <button class=pri ${P.gold<1800?'disabled':''} onclick="roll(10)">10회 뽑기 1800💰</button>
   <div class=card style="white-space:pre-line">${gmsg||'결과가 여기에 나와요'}</div>`;
+ if(tab=='fs')h=fishUI();
  $('pane').innerHTML=h;
 }
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;home()});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;FG=null;home()});
 function dk(i){if(pin(i))return;const j=P.deck.indexOf(i);if(j>=0){if(P.deck.length>1)P.deck.splice(j,1)}else if(P.deck.filter(x=>!pin(x)).length<10)P.deck.push(i);save();home()}
 function upc(i){const c=RCOST[CATS[i].rar]*P.cats[i];if(P.gold>=c&&P.cats[i]<10){P.gold-=c;P.cats[i]++;save();home()}}
 function upb(k){const c=(P.up[k]+1)*120;if(P.gold>=c&&P.up[k]<8){P.gold-=c;P.up[k]++;save();home()}}
+// ===== 낚시 =====
+const FSP=[['🏞','연못',1],['🌊','바다',2],['🌌','심해',4]];
+const FSH=[['🐟','붕어',1,20,0,12,35],['🐟','송사리',1,15,0,3,6],['🦐','민물새우',1,18,0,4,10],['🐟','잉어',2,60,0,40,90],['🐢','자라',3,150,0,20,45],
+['🐟','고등어',1,40,1,25,45],['🪼','해파리',2,80,1,10,40],['🦀','꽃게',2,90,1,15,30],['🦑','오징어',2,100,1,20,50],['🐡','복어',3,180,1,10,35],['🐙','문어',3,220,1,40,120],
+['🦞','랍스터',3,300,2,30,60],['🦈','상어',4,600,2,150,400],['🐋','고래',5,1500,2,900,2500],['🐠','황금 참치',5,2000,2,120,300]];
+const FRW=[0,50,28,15,6,1],FRN=['','흔함','보통','희귀','아주 희귀','전설'],FRC=['','#8e8e93','#30d158','#0a84ff','#bf5af2','#ff9f0a'];
+const BMAX=10,BREG=180000,RODC=[0,600,1800,5000,12000];
+let FG=null;const FFL={'황금 참치':'sepia(1) saturate(4) hue-rotate(5deg) brightness(1.1)','잉어':'hue-rotate(150deg) saturate(1.6)','송사리':'saturate(.3) brightness(1.25)','고등어':'hue-rotate(-25deg) saturate(.7) brightness(.9)','붕어':'sepia(.6) saturate(1.2)'},fF=x=>FFL[x[1]]||'none';
+function fsI(){P.fs=P.fs||{};const f=P.fs;if(f.rod==null)f.rod=1;if(f.sp==null)f.sp=0;f.d=f.d||{};f.big=f.big||{};if(f.b==null){f.b=BMAX;f.bt=Date.now()}const t=Date.now();if(f.b<BMAX){const k=Math.floor((t-f.bt)/BREG);if(k>0){f.b=Math.min(BMAX,f.b+k);f.bt+=k*BREG}}else f.bt=t;return f}
+function fsBait(){const f=fsI();return f.b+'/'+BMAX+(f.b<BMAX?' (다음 '+Math.ceil((BREG-(Date.now()-f.bt))/60000)+'분)':'')}
+function fishUI(){const f=fsI(),got=FSH.filter((_,i)=>f.d[i]).length;
+ if(FG)return fgUI();
+ return `<div class=card style="flex-direction:column;align-items:stretch"><div>🎣 낚시터 · 미끼 🪱 ${fsBait()}<small>미끼 1개로 한 번 던져요 · 3분마다 1개 회복 · 잡은 물고기는 바로 골드로 바꿔요</small></div>
+ <div style="display:flex;gap:6px">${FSP.map((s,k)=>`<button class="${f.sp==k?'pri':''}" style="flex:1" ${f.rod>=s[2]?'':'disabled'} onclick="fsI().sp=${k};save();home()">${f.rod>=s[2]?s[0]:'🔒'} ${s[1]}${f.rod>=s[2]?'':'<br><small>낚싯대 Lv'+s[2]+'</small>'}</button>`).join('')}</div>
+ <button class=pri style="font-size:20px;padding:12px" ${f.b>0?'':'disabled'} onclick="fgCast()">🎣 낚싯대 던지기</button>
+ <button ${f.b>=BMAX||P.gold<200?'disabled':''} onclick="fsBuy()">🪱 미끼 5개 사기 · 200💰</button></div>
+ <div class=card>🎣 낚싯대 Lv${f.rod}<small>레벨이 오르면 초록 칸이 넓어지고 귀한 물고기가 잘 물어요${f.rod<5?' · Lv'+(f.rod+1)+'에서 '+(f.rod+1==2?'바다':f.rod+1==4?'심해':'')+(f.rod+1==2||f.rod+1==4?' 열림':''):''}</small><button ${f.rod>=5||P.gold<RODC[f.rod]?'disabled':''} onclick="fsRod()">${f.rod>=5?'MAX':RODC[f.rod]+'💰'}</button></div>
+ <div>물고기 도감 ${got}/${FSH.length}${f.done?' ✅ 완성':' · 다 모으면 🎫 일반 티켓 1장 + 3000💰'}</div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px">${FSH.map((x,i)=>f.d[i]?`<div class=card style="flex-direction:column;gap:2px;padding:6px;text-align:center;border-color:${FRC[x[2]]}"><span style="font-size:30px;filter:${fF(x)}">${x[0]}</span>${x[1]}<small>${FSP[x[4]][0]} ${f.d[i]}마리 · 최대 ${f.big[i]}cm</small></div>`:`<div class="card off" style="flex-direction:column;gap:2px;padding:6px;text-align:center"><span style="font-size:30px;filter:brightness(0);opacity:.35">${x[0]}</span>???<small>${FSP[x[4]][0]} ${FRN[x[2]]}</small></div>`).join('')}</div>`}
+function fsBuy(){const f=fsI();if(P.gold<200||f.b>=BMAX)return;P.gold-=200;f.b=Math.min(BMAX,f.b+5);save();home()}
+function fsRod(){const f=fsI();if(f.rod>=5||P.gold<RODC[f.rod])return;P.gold-=RODC[f.rod];f.rod++;save();toast('🎣 낚싯대 Lv'+f.rod+'!');home()}
+function fgPick(){const f=fsI(),pool=FSH.map((x,i)=>i).filter(i=>FSH[i][4]==f.sp),w=pool.map(i=>FRW[FSH[i][2]]*(FSH[i][2]>=3?1+(f.rod-1)*.35:1)),tot=w.reduce((a,b)=>a+b,0);let r=Math.random()*tot;for(let k=0;k<pool.length;k++){r-=w[k];if(r<=0)return pool[k]}return pool[0]}
+function fgCast(){const f=fsI();if(f.b<=0||FG)return;f.b--;if(f.b==BMAX-1)f.bt=Date.now();save();
+ FG={st:'wait',i:fgPick(),t0:performance.now(),wt:1200+Math.random()*2200,hit:0,p:0,dir:1,zone:.4,zd:1,last:performance.now(),msg:'찌를 지켜봐요…'};
+ const x=FSH[FG.i];FG.need=x[2]<=1?1:x[2]<=3?2:3;FG.v=.7+x[2]*.18;FG.zv=.12+x[2]*.07;FG.zw=Math.max(.1,.12+fsI().rod*.03-x[2]*.012);home();requestAnimationFrame(fgLoop)}
+function fgUI(){const s=FG.st,x=FSH[FG.i],f=fsI();
+ let h=`<div class=card style="flex-direction:column;align-items:stretch;gap:10px"><div>${FSP[f.sp][0]} ${FSP[f.sp][1]} 낚시 중<small>미끼 🪱 ${f.b}/${BMAX}</small></div>`;
+ if(s=='wait'||s=='bite')h+=`<div id=fgw style="height:110px;border-radius:12px;background:linear-gradient(#7ec8e3,#2f7fb0);position:relative;overflow:hidden" onclick="fgTap()"><div id=fgb style="position:absolute;left:50%;top:40px;font-size:30px;transform:translateX(-50%)">🔴</div></div><button class=pri style="font-size:20px;padding:12px" onclick="fgTap()">${s=='bite'?'❗ 지금 챔질!':'기다리는 중…'}</button>`;
+ if(s=='reel')h+=`<div>릴 감기 ${FG.hit}/${FG.need} · 초록 칸에서 누르기!</div><div id=fgt onclick="fgTap()" style="position:relative;height:38px;border-radius:10px;background:#bfe0ee;border:2px solid var(--ink);overflow:hidden"><div id=fgz style="position:absolute;top:0;bottom:0;left:${FG.zone*100}%;width:${FG.zw*100}%;background:#30d158"></div><div id=fgm style="position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#1c1c1e;border-radius:3px;left:${FG.p*100}%"></div></div><button class=pri style="font-size:20px;padding:12px" onclick="fgTap()">🎣 감기!</button>`;
+ if(s=='got'){const r=FG.res;h+=`<div style="text-align:center;font-size:64px;filter:${fF(x)}">${x[0]}</div><div style="text-align:center;font-size:22px;color:${FRC[x[2]]}">${x[1]} ${r.cm}cm${r.nw?' 🆕':''}${r.rec&&!r.nw?' 🏆최대 기록!':''}<small style="display:block;color:var(--ink)">${FRN[x[2]]} · +${r.g}💰${r.bonus||''}</small></div>`}
+ if(s=='lost')h+=`<div style="text-align:center;font-size:48px">💨</div><div style="text-align:center">${FG.msg}</div>`;
+ if(s=='got'||s=='lost')h+=`<div style="display:flex;gap:6px"><button class=pri style="flex:1" ${f.b>0?'':'disabled'} onclick="FG=null;fgCast()">🎣 한 번 더</button><button style="flex:1" onclick="FG=null;home()">도감 보기</button></div>`;
+ else h+=`<button onclick="FG=null;home()">그만하기</button>`;
+ return h+`<small id=fgmsg>${s=='wait'||s=='bite'?FG.msg:''}</small></div>`}
+function fgLoop(now){if(!FG||tab!='fs')return;const dt=Math.min(.05,(now-FG.last)/1000);FG.last=now;
+ if(FG.st=='wait'&&now-FG.t0>FG.wt){FG.st='bite';FG.bt=now;FG.msg='물었다!';home()}
+ else if(FG.st=='bite'){const b=$('fgb');if(b)b.style.top=(48+Math.sin(now/40)*8)+'px';if(now-FG.bt>900){FG.st='lost';FG.msg='너무 늦었어요… 물고기가 미끼만 먹고 갔어요';home();return}}
+ else if(FG.st=='wait'){const b=$('fgb');if(b)b.style.top=(40+Math.sin(now/400)*3)+'px'}
+ else if(FG.st=='reel'){FG.p+=FG.dir*FG.v*dt;if(FG.p>1){FG.p=1;FG.dir=-1}if(FG.p<0){FG.p=0;FG.dir=1}FG.zone+=FG.zd*FG.zv*dt;if(FG.zone>1-FG.zw){FG.zone=1-FG.zw;FG.zd=-1}if(FG.zone<0){FG.zone=0;FG.zd=1}const m=$('fgm'),z=$('fgz');if(m)m.style.left=(FG.p*100)+'%';if(z)z.style.left=(FG.zone*100)+'%'}
+ else return;requestAnimationFrame(fgLoop)}
+function fgTap(){if(!FG)return;const s=FG.st;
+ if(s=='wait'){FG.st='lost';FG.msg='너무 일찍 당겼어요! 물고기가 놀라 도망갔어요';home();return}
+ if(s=='bite'){FG.st='reel';FG.p=Math.random()<.5?0:1;FG.dir=FG.p?-1:1;FG.zone=.3+Math.random()*.4-FG.zw/2;home();return}
+ if(s=='reel'){if(FG.p>=FG.zone&&FG.p<=FG.zone+FG.zw){FG.hit++;if(FG.hit>=FG.need)return fgGot();FG.v*=1.15;FG.zv*=1.2;home()}else{FG.st='lost';FG.msg='줄이 끊어졌어요! '+FSH[FG.i][1]+'이(가) 도망갔어요';home()}}}
+function fgGot(){const f=fsI(),i=FG.i,x=FSH[i],cm=Math.round(x[5]+Math.pow(Math.random(),1.6)*(x[6]-x[5])),nw=!f.d[i],rec=!f.big[i]||cm>f.big[i];
+ f.d[i]=(f.d[i]||0)+1;if(rec)f.big[i]=cm;let g=Math.round(x[3]*(0.8+0.4*(cm-x[5])/Math.max(1,x[6]-x[5])));if(nw)g*=2;P.gold+=g;let bonus='';
+ if(!f.done&&FSH.every((_,k)=>f.d[k])){f.done=1;P.tix=P.tix||{};P.tix.n=(P.tix.n||0)+1;P.gold+=3000;bonus=' · 📖 도감 완성! 🎫+1 · +3000💰'}
+ FG.st='got';FG.res={cm,nw,rec,g,bonus:(nw?' (첫 낚시 ×2)':'')+bonus};save();home()}
+
 let CHS=null;const CHI=['🏯','🌍','🚀'],CHD=['일본 열도를 지켜라','세계 각국을 돌파하라','우주로 진출하라'];
 function CHAPS(){return CHN.map((n,k)=>{let c=0,d=0;STG.forEach((s,i)=>{if(chOf(i)==k){c++;if(P.clear.includes(i))d++}});return `<button class=card style="font-size:22px" ${chOpen(k)?'':'disabled'} onclick="CHS=${k};home()">${chOpen(k)?CHI[k]:'🔒'} ${n}<small>${chOpen(k)?CHD[k]:'세계편을 모두 클리어하면 열려요'} · 클리어 ${d}/${c}</small></button>`}).join('')+`<div class=card>출전 덱 ${P.deck.map(i=>`<img src="${ic(CATS[i].e)}">`).join('')}<small>강화 탭에서 바꿔요</small></div><button ${P.gold<300?'disabled':''} onclick="refill()">⚡ 피로도 +20 충전 300💰</button><button onclick="codeUI()">💾 저장 코드 (다른 기기로 옮기기)</button>`}
 const EMAX=100,EREG=60000,eCost=i=>5+Math.min(15,Math.floor(i/3));
