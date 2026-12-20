@@ -118,10 +118,11 @@ const CATS=[
  {n:'권총냥',e:'🤠',c:900,hp:14000,atk:3800,spd:50,rng:520,cd:28,rate:.4,rar:6,gun:1},
  {n:'창세냥',e:'🌅',c:5000,hp:2000000000,atk:200000000,spd:60,rng:400,cd:90,rate:0.5,lz:1,brk:1,rar:9},
  {n:'종말냥',e:'☯️',c:6000,hp:4000000000,atk:600000000,spd:35,rng:200,cd:120,rate:2.0,big:4.5,sw:500,brk:1,rar:9},
- {n:'시공냥',e:'🔆',c:5500,hp:500000000,atk:40000000,spd:120,rng:150,cd:100,rate:0.1,brk:1,rar:9}
+ {n:'시공냥',e:'🔆',c:5500,hp:500000000,atk:40000000,spd:120,rng:150,cd:100,rate:0.1,brk:1,rar:9},
+ {n:'잼민냥',e:'🧒',c:1,hp:999999,atk:500000,spd:150,rng:500,cd:1,rate:.12,sw:700,brk:1,lz:1,rar:7,jm:1}
 ];
 const RN=['','일반','레어','슈퍼레어','울트라레어','전설','한정','운영자','초월','신화'];
-const ADM=CATS.findIndex(c=>c.adm),ADMIDS=['ywshin0527','김모씨','안녕','권태민'],isAdm=()=>ADMIDS.includes(ID),AIX=CATS.findIndex(c=>c.lz),pin=i=>i==ADM||i==AIX;
+const ADM=CATS.findIndex(c=>c.adm),ADMIDS=['ywshin0527','김모씨','안녕','권태민'],isAdm=()=>ADMIDS.includes(ID),AIX=CATS.findIndex(c=>c.lz),JM=CATS.findIndex(c=>c.jm),isJm=()=>ID=='ywshin0527',pin=i=>i==ADM||i==AIX||i==JM;
 const FOES=[
  {e:'🐶',hp:50,atk:6,spd:40,rng:26,rate:1,r:8},
  {e:'🐗',hp:120,atk:12,spd:55,rng:28,rate:.9,r:12},
@@ -243,7 +244,7 @@ function vdraw(){const g=V.g,w=V.w,h=V.h,t=V.t,gy=h*.7,s=V.s;
  g.save();g.translate(w-70+Math.sin(t*30)*(V.n%2?3:0),gy+40);drawU(g,FOES[s.foes[s.foes.length-1]].e,70+Math.min(t,2)*15,t*6);g.restore();
  g.fillStyle='#fff';g.font='bold 26px sans-serif';g.textAlign='left';g.textBaseline='alphabetic';g.fillText(s.e+' '+s.n,16,40);
  g.fillStyle='rgba(0,0,0,'+Math.max(0,1-t*2.5)+')';g.fillRect(0,0,w,h)}
-const LOOK={'🐱':['#f6f6f6'],'😼':['#8d8d9a','shield'],'😾':['#e08a3c','axe'],'🥷':['#2f2f3a','mask'],'😺':['#ecc983','bow'],'🧙':['#8a66d8','hat'],'🦁':['#e6a52f','mane'],'🦸':['#f0f0f0','cape'],'🐶':['#b98a5a','dog'],'🐗':['#7d5a46','boar'],'🐻':['#5e402d','bear'],'🐊':['#4f9f4f','croc'],'🦖':['#8e5cc4','rex'],'🦕':['#b45cf0','rex'],'🐉':['#5b2a8c','rex'],'🐺':['#3b3646','dog'],'💀':['#e8e2d0','dog'],'👻':['#c8d4f0','bear'],'🐽':['#b8322a','boar'],'🗿':['#7a7a86','bear'],'😈':['#4a0e1e','dog'],'👽':['#7be05a','dog'],'☄️':['#e07a2a','boar'],'🌑':['#2a2a48','bear'],'👾':['#6a1fb0','dog'],'🔥':['#ff7a3c','flame'],'⚔️':['#9aa6b8','knight'],'👑':['#ffe27a','crown'],'🦜':['#c9a06a','mask'],'🤖':['#9ab0c4','knight'],'🧹':['#3b8a4a','hat'],'🎅':['#e04545','santa'],'⛄':['#f4f8ff','snow'],'🦌':['#a8744a','deer'],'🍙':['#fffdf6','_cat'],'🍡':['#cfe8ff','_bun'],'🍑':['#ffe0a8','_bear'],'🌸':['#ffd0e6','_cat'],'🐲':['#5ac07a','dragon'],'🐯':['#f2a43a','shield'],'🐼':['#f4f4f4','shield'],'🐨':['#b8bcc8','_bear'],'🦊':['#ee7a3c','mask'],'🐰':['#fff0f5','_bun'],'🐸':['#6fcf6f','shield'],'🐵':['#b07a4a','axe'],'🦄':['#f6d6ff','crown'],'🦉':['#a07a5a','hat'],'🐙':['#d04a8a','mane'],'🦈':['#6a8ab8','cape'],'⚡':['#ffe84a','flame'],'🌊':['#4ab8e8','hat'],'🪨':['#8c8c8c','mane'],'🌈':['#ffb0e0','crown'],'⭐':['#fff3a0','cape'],'🔫':['#6b7a5a','sniper'],'🔴':['#141416','admin'],'🕶️':['#e8eef6','ai'],'🤠':['#9a6a3a','gun'],'🌅':['#fff3c0','crown'],'☯️':['#2a0a3a','flame'],'🔆':['#7ad8ff','cape'],'💎':['#9ae6ff','knight'],'🔱':['#2f9be0','crown'],'🌋':['#e0452a','flame'],'🧊':['#d6f1ff','snow'],'🌪️':['#9aa8b8','cape'],'🪽':['#ffffff','cape'],'🎆':['#ff6ac8','flame'],'🦅':['#8a6a3a','mask'],'🍀':['#4fcf6a','hat'],'🌠':['#1c1c4a','cape'],'🐋':['#3a6ec8','shield'],'🐘':['#caa46a','mane'],'🎣':['#5aa0e0','hat']};
+const LOOK={'🐱':['#f6f6f6'],'😼':['#8d8d9a','shield'],'😾':['#e08a3c','axe'],'🥷':['#2f2f3a','mask'],'😺':['#ecc983','bow'],'🧙':['#8a66d8','hat'],'🦁':['#e6a52f','mane'],'🦸':['#f0f0f0','cape'],'🐶':['#b98a5a','dog'],'🐗':['#7d5a46','boar'],'🐻':['#5e402d','bear'],'🐊':['#4f9f4f','croc'],'🦖':['#8e5cc4','rex'],'🦕':['#b45cf0','rex'],'🐉':['#5b2a8c','rex'],'🐺':['#3b3646','dog'],'💀':['#e8e2d0','dog'],'👻':['#c8d4f0','bear'],'🐽':['#b8322a','boar'],'🗿':['#7a7a86','bear'],'😈':['#4a0e1e','dog'],'👽':['#7be05a','dog'],'☄️':['#e07a2a','boar'],'🌑':['#2a2a48','bear'],'👾':['#6a1fb0','dog'],'🔥':['#ff7a3c','flame'],'⚔️':['#9aa6b8','knight'],'👑':['#ffe27a','crown'],'🦜':['#c9a06a','mask'],'🤖':['#9ab0c4','knight'],'🧹':['#3b8a4a','hat'],'🎅':['#e04545','santa'],'⛄':['#f4f8ff','snow'],'🦌':['#a8744a','deer'],'🍙':['#fffdf6','_cat'],'🍡':['#cfe8ff','_bun'],'🍑':['#ffe0a8','_bear'],'🌸':['#ffd0e6','_cat'],'🐲':['#5ac07a','dragon'],'🐯':['#f2a43a','shield'],'🐼':['#f4f4f4','shield'],'🐨':['#b8bcc8','_bear'],'🦊':['#ee7a3c','mask'],'🐰':['#fff0f5','_bun'],'🐸':['#6fcf6f','shield'],'🐵':['#b07a4a','axe'],'🦄':['#f6d6ff','crown'],'🦉':['#a07a5a','hat'],'🐙':['#d04a8a','mane'],'🦈':['#6a8ab8','cape'],'⚡':['#ffe84a','flame'],'🌊':['#4ab8e8','hat'],'🪨':['#8c8c8c','mane'],'🌈':['#ffb0e0','crown'],'⭐':['#fff3a0','cape'],'🔫':['#6b7a5a','sniper'],'🔴':['#141416','admin'],'🕶️':['#e8eef6','ai'],'🤠':['#9a6a3a','gun'],'🧒':['#ff6ac8','jm'],'🌅':['#fff3c0','crown'],'☯️':['#2a0a3a','flame'],'🔆':['#7ad8ff','cape'],'💎':['#9ae6ff','knight'],'🔱':['#2f9be0','crown'],'🌋':['#e0452a','flame'],'🧊':['#d6f1ff','snow'],'🌪️':['#9aa8b8','cape'],'🪽':['#ffffff','cape'],'🎆':['#ff6ac8','flame'],'🦅':['#8a6a3a','mask'],'🍀':['#4fcf6a','hat'],'🌠':['#1c1c4a','cape'],'🐋':['#3a6ec8','shield'],'🐘':['#caa46a','mane'],'🎣':['#5aa0e0','hat']};
 const IC={};
 function ic(e,ev){const k=e+(ev?'*':'');if(IC[k])return IC[k];const c=document.createElement('canvas');c.width=c.height=56;const g=c.getContext('2d');g.translate(34,54);drawU(g,e,38,1,ev);return IC[k]=c.toDataURL()}
 const HX=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
@@ -277,7 +278,7 @@ function drawU(g,e,s,t,ev,ap){ap=ap||0;
  g.save();g.scale(s/40,s/40);g.lineJoin='round';
  EL(g,2,-.4,a&&a[0]=='_'?18:22,3.2,'rgba(0,0,0,.28)');EL(g,2,-.4,12,1.8,'rgba(0,0,0,.25)');
  if(ev&&a!='admin'){g.shadowColor='rgba(255,210,80,.9)';g.shadowBlur=14}
- {let dx=-ap*12,dy=0,ro=0;if(a=='mask')dx*=2;else if(a=='cape'||(a&&a[0]=='_'))dy=-ap*14;else if(a=='hat'||a=='flame'||a=='crown')dy=-4-Math.sin(t*.5)*3-ap*6;else if(a=='axe'||a=='knight')ro=-ap*.35;else if(a=='mane'||a=='shield'||a=='bear'||a=='rex'||a=='croc'||a=='dragon')dx=-ap*8;else if(a=='boar')dx=-ap*18;else if(a=='sniper')dx=ap*6;else if(a=='santa'){dx=-ap*10;ro=-ap*.3}else if(a=='snow'){dx=-ap*6;dy=-ap*4}else if(a=='deer'){dx=-ap*16;ro=-ap*.15}else if(a=='admin'||a=='ai'||a=='gun')dx=-ap*6;g.translate(dx,dy);g.rotate(ro)}
+ {let dx=-ap*12,dy=0,ro=0;if(a=='mask')dx*=2;else if(a=='cape'||(a&&a[0]=='_'))dy=-ap*14;else if(a=='hat'||a=='flame'||a=='crown')dy=-4-Math.sin(t*.5)*3-ap*6;else if(a=='axe'||a=='knight')ro=-ap*.35;else if(a=='mane'||a=='shield'||a=='bear'||a=='rex'||a=='croc'||a=='dragon')dx=-ap*8;else if(a=='boar')dx=-ap*18;else if(a=='sniper')dx=ap*6;else if(a=='santa'){dx=-ap*10;ro=-ap*.3}else if(a=='snow'){dx=-ap*6;dy=-ap*4}else if(a=='deer'){dx=-ap*16;ro=-ap*.15}else if(a=='admin'||a=='ai'||a=='gun'||a=='jm')dx=-ap*6;g.translate(dx,dy);g.rotate(ro)}
  if(a&&a[0]=='_'){const E=a=='_bun'?[[-8,-46,5,12],[8,-46,5,12]]:a=='_bear'?[[-14,-36,6,6],[14,-36,6,6]]:[[-13,-37,6,8],[13,-37,6,8]];
   for(const[p,q,rx,ry]of E){EL(g,p,q,rx,ry,RGr(g,p,q,Math.max(rx,ry),c));EL(g,p,q+(a=='_bun'?1:.5),rx*.5,ry*.6,'rgba(220,130,140,.55)')}
   EL(g,0,-20,20.5,18.5,RGr(g,0,-20,20,c));fur(g,0,-20,20,18,SH(c,-.18),34,5);fur(g,0,-20,20.5,18.5,'rgba(255,255,255,.6)',16,2);
@@ -360,6 +361,13 @@ function drawU(g,e,s,t,ev,ap){ap=ap||0;
   g.fillStyle='rgba(0,229,255,'+(.25+ap*.6)+')';g.beginPath();g.arc(-24,-29.5,3+ap*7,0,7);g.fill();
   if(ap>.1){g.strokeStyle='rgba(120,245,255,'+ap+')';g.lineWidth=2.5;g.beginPath();g.moveTo(-24,-29.5);g.lineTo(-24-ap*80,-29.5);g.stroke()}
   g.restore()}
+ if(a=='jm'){g.save();g.lineJoin='round';g.lineCap='round';
+  g.fillStyle=LGr(g,0,-49,0,-38,['#ff4a4a','#b8141c']);g.beginPath();g.moveTo(-21,-38);g.quadraticCurveTo(-10,-52,2,-38);g.closePath();g.fill();
+  g.fillStyle='#8a0c14';g.beginPath();g.roundRect(0,-41,13,3.4,1.5);g.fill();EL(g,-10,-47,1.6,1.6,'#fff');
+  g.fillStyle='#fff';g.beginPath();g.ellipse(-19,-22,4.2,2.6,.2,0,Math.PI);g.fill();g.strokeStyle='#c01020';g.lineWidth=.6;g.stroke();
+  g.fillStyle='#ffd60a';const tw=Math.sin(t*2)*.5+.5;for(const[x,y,r]of[[-26,-44,2.4],[10,-48,1.8],[16,-30,2.2]]){g.globalAlpha=.5+.5*tw;g.beginPath();for(let q=0;q<8;q++){const rr=q%2?r*.4:r,aa=q*Math.PI/4;g.lineTo(x+Math.cos(aa)*rr,y+Math.sin(aa)*rr)}g.closePath();g.fill()}g.globalAlpha=1;
+  g.fillStyle='#fff';g.strokeStyle='#222';g.lineWidth=.7;g.beginPath();g.roundRect(-34,-42,15,9,3);g.fill();g.stroke();g.fillStyle='#222';g.font='bold 6px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ㅋㅋ',-26.5,-37.3);
+  g.restore()}
  if(a=='gun'){g.save();g.lineJoin='round';g.lineCap='round';
   g.fillStyle='#5a3a1e';g.beginPath();g.ellipse(-10,-39.5,16,3.6,0,0,7);g.fill();g.fillStyle=LGr(g,0,-48,0,-39,['#7a5230','#4a2e14']);g.beginPath();g.roundRect(-17,-48,14,9.5,3);g.fill();g.fillStyle='#d8b050';g.fillRect(-17,-42,14,2);
   g.fillStyle='#c0392b';g.beginPath();g.moveTo(-22,-24);g.lineTo(2,-24);g.lineTo(-10,-14);g.closePath();g.fill();
@@ -413,7 +421,7 @@ function base(x,c){const g=ctx,y=G,tt=performance.now()/1000;
  g.fillStyle=LGr(g,x,0,x+20,0,[SH(c,.1),SH(c,-.35)]);g.beginPath();g.moveTo(x+1,y-84);for(let k=0;k<=10;k++)g.lineTo(x+1+k*1.9,y-84+Math.sin(tt*4-k*.6)*1.6*k/10);for(let k=10;k>=0;k--)g.lineTo(x+1+k*1.9,y-74+Math.sin(tt*4-k*.6)*1.6*k/10);g.fill()}
 const mul=lv=>1.3*(1+.2*(lv-1)+(lv>=10?.5:0));
 let tab='map',gmsg='';
-function home(){P.up=P.up||{};P.cats=P.cats||{};P.deck=P.deck||[];P.gf=P.gf||{};if(P.gf.c54&&!P.gf.c54x){const gi=CATS.findIndex(c=>c.gun);delete P.cats[gi];P.deck=P.deck.filter(i=>i!=gi);P.gf.c54x=1;save()}if(P.cats[AIX]){if(!P.aiFix){P.aiFix=1;P.cats[AIX]=1;save()}if(!P.deck.includes(AIX))P.deck.unshift(AIX)}else P.deck=P.deck.filter(i=>i!=AIX);if(!isAdm()){delete P.cats[ADM];P.deck=P.deck.filter(i=>i!=ADM)}else{if(P.cats[ADM]!=9999||!P.deck.includes(ADM)){P.cats[ADM]=9999;if(!P.deck.includes(ADM))P.deck.unshift(ADM);save()}}UPS.forEach(u=>{P.up[u[0]]=P.up[u[0]]||0});
+function home(){P.up=P.up||{};P.cats=P.cats||{};P.deck=P.deck||[];P.gf=P.gf||{};if(P.gf.c54&&!P.gf.c54x){const gi=CATS.findIndex(c=>c.gun);delete P.cats[gi];P.deck=P.deck.filter(i=>i!=gi);P.gf.c54x=1;save()}if(P.cats[AIX]){if(!P.aiFix){P.aiFix=1;P.cats[AIX]=1;save()}if(!P.deck.includes(AIX))P.deck.unshift(AIX)}else P.deck=P.deck.filter(i=>i!=AIX);if(!isAdm()){delete P.cats[ADM];P.deck=P.deck.filter(i=>i!=ADM)}else{if(P.cats[ADM]!=9999||!P.deck.includes(ADM)){P.cats[ADM]=9999;if(!P.deck.includes(ADM))P.deck.unshift(ADM);save()}}if(!isJm()){delete P.cats[JM];P.deck=P.deck.filter(i=>i!=JM)}else if(P.cats[JM]!=9999||!P.deck.includes(JM)){P.cats[JM]=9999;if(!P.deck.includes(JM))P.deck.unshift(JM);save()}UPS.forEach(u=>{P.up[u[0]]=P.up[u[0]]||0});
  $('gold').textContent=P.gold;$('en').textContent=enTxt();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
  let h='';
@@ -421,7 +429,7 @@ function home(){P.up=P.up||{};P.cats=P.cats||{};P.deck=P.deck||[];P.gf=P.gf||{};
   return `<button class=card ${ok?'':'disabled'} onclick="play(${i})">${s.e} ${s.n} ${P.clear.includes(i)?'✅':ok?'':'🔒'}<small>적 성 ${s.hp} · 보상 ${s.rw}💰 · ⚡${eCost(i)}</small></button>`}).join('');
  if(tab=='up'){
   h=`<div>출전 덱 ${P.deck.filter(x=>!pin(x)).length}/10 · 고양이의 [출전] 버튼으로 넣고 빼요</div>`+CATS.map((c,i)=>{
-   if(c.adm&&!isAdm())return '';const lv=P.cats[i];if(!lv)return `<div class="card off">❔ 미획득<small>${RN[c.rar]}</small></div>`;
+   if(c.adm&&!isAdm())return '';if(c.jm&&!isJm())return '';const lv=P.cats[i];if(!lv)return `<div class="card off">❔ 미획득<small>${RN[c.rar]}</small></div>`;
    const cost=RCOST[c.rar]*lv;
    return `<div class="card ${P.deck.includes(i)?'on':''}" ><img src="${ic(c.e,lv>=10)}"> ${RN[c.rar]} ${c.n} Lv${lv}${lv>=10?' ✨진화':''}<button class="${P.deck.includes(i)?'pri':''}" onclick="dk(${i})">${P.deck.includes(i)?'출전중 ✓':'출전'}</button><small>HP ${Math.round(c.hp*mul(lv))} · 공격 ${Math.round(c.atk*mul(lv))}</small><button ${lv>=10||P.gold<cost?'disabled':''} onclick="event.stopPropagation();upc(${i})">${lv>=10?'MAX':cost+'💰'}</button></div>`}).join('')
   +'<div>기지 스킬 (하나 골라요)</div>'+Object.keys(SKS).map(k=>`<div class="card ${(P.skill||'m')==k?'on':''}">${SKS[k].e} ${SKS[k].n}<button class="${(P.skill||'m')==k?'pri':''}" onclick="setSk('${k}')">${(P.skill||'m')==k?'선택중 ✓':'선택'}</button><small>${SKS[k].d}</small></div>`).join('')
